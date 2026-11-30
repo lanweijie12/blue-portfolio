@@ -4,39 +4,38 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#fbfdff">
-  <meta name="description" content="BLUE 的个人空间：项目、论文与生活记录。">
-  <title>BLUE · 小小宇宙</title>
+  <meta name="description" content="BLUE 的 15 秒玩具开场动画。">
+  <title>BLUE · 玩具开场动画</title>
   <link rel="stylesheet" href="styles.css">
   <script src="animation.js" defer></script>
-  <script src="app.js" defer></script>
 </head>
 <body>
   <header class="topbar">
-    <a class="brand" href="#person" aria-label="BLUE 首页">
+    <a class="brand" href="index.html" aria-label="BLUE 动画开场">
       <span class="brand-mark"><span></span><i></i></span>
       <span class="brand-copy"><strong>BLUE</strong><small>MY LITTLE UNIVERSE</small></span>
     </a>
     <nav class="main-nav" id="main-nav" aria-label="主导航">
-      <a href="#person" data-route-link="person" class="nav-link nav-person" aria-current="page">
+      <a href="person.html#person" class="nav-link nav-person">
         <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c.5-4 2.8-6 7-6s6.5 2 7 6"/></svg><span>BLUE这个人</span>
       </a>
-      <a href="#projects" data-route-link="projects" class="nav-link nav-projects">
+      <a href="person.html#projects" class="nav-link nav-projects">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 2.4 6.8L21 11l-6.6 2.2L12 20l-2.4-6.8L3 11l6.6-2.2L12 2Z"/><path d="m19 16 .9 2.1L22 19l-2.1.9L19 22l-.9-2.1L16 19l2.1-.9L19 16Z"/></svg><span>BLUE的大项目</span>
       </a>
-      <a href="#papers" data-route-link="papers" class="nav-link nav-papers">
+      <a href="person.html#papers" class="nav-link nav-papers">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M15 3v5h5M9 12h7M9 16h7"/></svg><span>BLUE的小论文</span>
       </a>
-      <a href="#life" data-route-link="life" class="nav-link nav-life">
+      <a href="person.html#life" class="nav-link nav-life">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 8.8c0 5-8.5 11-8.5 11s-8.5-6-8.5-11A4.5 4.5 0 0 1 12 6.6a4.5 4.5 0 0 1 8.5 2.2Z"/><path d="M7 4.5 8 3m8 1.5L15 3"/></svg><span>BLUE的小生活</span>
       </a>
     </nav>
     <button class="menu-toggle" id="menu-toggle" type="button" aria-label="打开导航" aria-expanded="false"><span></span><span></span></button>
   </header>
 
-  <main id="site-main">
-    <section class="route-page person-page" id="page-person" data-page="person">
+  <main id="site-main" class="opening-main">
+    <section class="route-page opening-page active" data-page="opening">
       <div class="animation-wrap">
-        <div class="stage" id="animation-stage" aria-label="可以拖动玩具的15秒卡通开场动画">
+        <div class="stage" id="animation-stage" aria-label="可拖动玩具的15秒卡通开场动画">
           <canvas id="scene" aria-hidden="true"></canvas>
           <div class="controls">
             <button class="control" id="sound" type="button" aria-label="开启音效">
@@ -48,124 +47,22 @@
           </div>
         </div>
       </div>
-
-      <div class="content-shell person-shell">
-        <div class="section-eyebrow"><span class="eyebrow-dot"></span> A LITTLE ABOUT ME</div>
-        <div class="section-title-row">
-          <div><h1>BLUE这个人</h1><p class="section-lead">把经历和正在喜欢的事，慢慢收进这个小小的宇宙。</p></div>
-          <span class="floating-note">每一段经历，都值得被好好记下 <b>✦</b></span>
+      <div class="opening-caption content-shell">
+        <div class="opening-copy">
+          <div class="section-eyebrow"><span class="eyebrow-dot"></span> HELLO, BLUE'S WORLD</div>
+          <h1>袜子掉下来，故事就开始啦</h1>
+          <p>拖动袜子和玩具，或从导航进入 BLUE 的小小宇宙。</p>
         </div>
-
-        <section class="profile-card surface-card" aria-label="个人简介">
-          <div class="profile-photo-column">
-            <div class="photo-frame" id="photo-frame">
-              <div class="photo-placeholder" id="photo-placeholder"><span class="avatar-letter">B</span><i>✦</i><small>BLUE</small></div>
-              <img id="profile-photo" alt="BLUE 的个人照片" hidden>
-            </div>
-            <label class="button button-soft photo-upload" for="profile-photo-file">选择个人照片</label>
-            <input id="profile-photo-file" type="file" accept="image/*" hidden>
-          </div>
-          <form id="profile-form" class="profile-form">
-            <div class="profile-heading"><div><span class="mini-label">HELLO, I'M</span><h2>BLUE</h2></div><span class="badge badge-blue">我的名片</span></div>
-            <label class="field-label" for="bio-input">个人简介</label>
-            <textarea id="bio-input" rows="3" placeholder="写一段关于自己的介绍：你在做什么、关心什么，或者最近在探索什么。"></textarea>
-            <div class="form-row">
-              <label class="field-label" for="school-input">学校 / 专业<input id="school-input" type="text" placeholder="填写学校、院系或专业"></label>
-              <button class="button button-blue save-profile" type="submit">保存资料</button>
-            </div>
-          </form>
-        </section>
-
-        <div class="two-column-block">
-          <section class="subsection-card education-card">
-            <div class="subsection-heading"><div class="icon-bubble bubble-blue">✿</div><div><span class="mini-label">LEARNING PATH</span><h2>学校经历</h2></div></div>
-            <div class="timeline-list" id="education-list"></div>
-            <form class="add-row-form" data-experience-form="education">
-              <input name="title" required maxlength="80" placeholder="学校 / 项目名称">
-              <input name="detail" maxlength="120" placeholder="年份、专业或补充说明">
-              <button class="round-add" type="submit" aria-label="添加学校经历">+</button>
-            </form>
-          </section>
-          <section class="subsection-card competition-card">
-            <div class="subsection-heading"><div class="icon-bubble bubble-yellow">✦</div><div><span class="mini-label">CHALLENGE & GROW</span><h2>竞赛经历</h2></div></div>
-            <div class="timeline-list" id="competition-list"></div>
-            <form class="add-row-form" data-experience-form="competition">
-              <input name="title" required maxlength="80" placeholder="竞赛名称 / 获奖记录">
-              <input name="detail" maxlength="120" placeholder="年份、队伍或补充说明">
-              <button class="round-add round-add-yellow" type="submit" aria-label="添加竞赛经历">+</button>
-            </form>
-          </section>
-        </div>
-      </div>
-    </section>
-
-    <section class="route-page" id="page-projects" data-page="projects" hidden>
-      <div class="page-banner banner-projects">
-        <div class="banner-copy"><span class="banner-kicker">IDEAS IN MOTION</span><h1>BLUE的大项目</h1><p>从一个问题开始，把想法做成看得见、用得上的作品。</p></div>
-        <div class="sticker-field" data-stickers="bunny,star,monster" aria-label="可拖动卡通装饰"></div>
-        <div class="banner-swoosh"></div>
-      </div>
-      <div class="content-shell page-shell">
-        <div class="section-title-row inner-title"><div><span class="mini-label">BUILD · SHARE · ITERATE</span><h2>项目档案</h2><p class="section-lead">记录项目目标、你的贡献和代码入口，之后可以继续补充迭代。</p></div><button class="button button-blue" id="add-project-toggle" type="button"><span class="button-plus">+</span>新增项目</button></div>
-        <form class="entry-form project-form" id="project-form" hidden>
-          <div class="form-grid">
-            <label class="field-label">项目名称<input name="title" required maxlength="100" placeholder="给项目起个名字"></label>
-            <label class="field-label">项目状态<select name="status"><option>进行中</option><option>已完成</option><option>持续维护</option></select></label>
-            <label class="field-label full-field">项目介绍<textarea name="description" required rows="3" maxlength="500" placeholder="它解决什么问题？你做了什么？"></textarea></label>
-            <label class="field-label">技术 / 标签<input name="tags" maxlength="120" placeholder="例如：Python，机器学习"></label>
-            <label class="field-label">GitHub 链接<input name="github" type="url" placeholder="https://github.com/..."></label>
-          </div>
-          <div class="form-actions"><button class="button button-soft" type="button" data-cancel-form="project-form">取消</button><button class="button button-blue" type="submit">保存项目</button></div>
-        </form>
-        <div class="project-grid" id="projects-list"></div>
-      </div>
-    </section>
-
-    <section class="route-page" id="page-papers" data-page="papers" hidden>
-      <div class="page-banner banner-papers">
-        <div class="banner-copy"><span class="banner-kicker">NOTES & DISCOVERIES</span><h1>BLUE的小论文</h1><p>收藏问题、证据和结论，让每一篇研究都有自己的位置。</p></div>
-        <div class="sticker-field" data-stickers="cat,paper,star" aria-label="可拖动卡通装饰"></div>
-        <div class="banner-swoosh"></div>
-      </div>
-      <div class="content-shell page-shell">
-        <div class="section-title-row inner-title"><div><span class="mini-label">PAPERS · PREPRINTS · NOTES</span><h2>论文与阅读笔记</h2><p class="section-lead">上传 PDF 后会在卡片里显示首页预览；标题和摘要保存在本机浏览器。</p></div><button class="button button-pink" id="add-paper-toggle" type="button"><span class="button-plus">+</span>添加论文</button></div>
-        <form class="entry-form paper-form" id="paper-form" hidden>
-          <div class="form-grid">
-            <label class="field-label">论文题目<input name="title" required maxlength="180" placeholder="填写论文完整题目"></label>
-            <label class="field-label">年份 / 作者<input name="meta" maxlength="120" placeholder="例如：2026 · 作者姓名"></label>
-            <label class="field-label full-field">主要内容<textarea name="summary" rows="3" maxlength="700" placeholder="研究问题、方法、主要发现或你的阅读心得"></textarea></label>
-            <label class="field-label pdf-picker full-field" for="paper-file"><span class="upload-cloud">↥</span><span><b>选择论文 PDF</b><small id="paper-file-name">可上传单个 PDF 文件</small></span><input id="paper-file" name="pdf" type="file" accept="application/pdf,.pdf" required></label>
-          </div>
-          <div class="pdf-mini-preview" id="pdf-mini-preview" hidden></div>
-          <div class="form-actions"><button class="button button-soft" type="button" data-cancel-form="paper-form">取消</button><button class="button button-pink" type="submit">保存论文</button></div>
-        </form>
-        <div class="paper-list" id="papers-list"></div>
-      </div>
-    </section>
-
-    <section class="route-page" id="page-life" data-page="life" hidden>
-      <div class="page-banner banner-life">
-        <div class="banner-copy"><span class="banner-kicker">LITTLE JOYS, BIG DAYS</span><h1>BLUE的小生活</h1><p>把出发、遇见、散步和普通日子里的闪光片刻留在这里。</p></div>
-        <div class="sticker-field" data-stickers="bear,camera,heart" aria-label="可拖动卡通装饰"></div>
-        <div class="banner-swoosh"></div>
-      </div>
-      <div class="content-shell page-shell">
-        <div class="section-title-row inner-title"><div><span class="mini-label">PHOTO NOTES</span><h2>生活碎片</h2><p class="section-lead">每张照片都可以配一小段文字，慢慢长成自己的生活相册。</p></div><button class="button button-yellow" id="add-life-toggle" type="button"><span class="button-plus">+</span>记录一刻</button></div>
-        <form class="entry-form life-form" id="life-form" hidden>
-          <div class="form-grid">
-            <label class="field-label">这一刻的标题<input name="title" maxlength="100" placeholder="给这张照片一个小标题"></label>
-            <label class="field-label photo-picker" for="life-photo"><span class="upload-cloud">＋</span><span><b>选择生活照片</b><small id="life-file-name">支持 JPG、PNG、WebP 等图片</small></span><input id="life-photo" name="photo" type="file" accept="image/*" required></label>
-            <label class="field-label full-field">写几句话<textarea name="note" rows="3" maxlength="500" placeholder="地点、心情、同行的人，或当时想到的一句话"></textarea></label>
-          </div>
-          <div class="life-mini-preview" id="life-mini-preview" hidden></div>
-          <div class="form-actions"><button class="button button-soft" type="button" data-cancel-form="life-form">取消</button><button class="button button-yellow" type="submit">保存记录</button></div>
-        </form>
-        <div class="life-grid" id="life-list"></div>
+        <a class="button button-blue opening-enter" href="person.html#person">进入 BLUE 这个人</a>
       </div>
     </section>
   </main>
-
-  <footer class="site-footer"><a href="#person" class="footer-brand">BLUE <span>✦</span></a><p>一个可以继续填满的小小宇宙。</p><a href="#person" class="back-top">回到开始 ↑</a></footer>
-  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <footer class="site-footer"><a href="person.html#person" class="footer-brand">BLUE <span>✦</span></a><p>一个可以继续填满的小小宇宙。</p><a href="person.html#person" class="back-top">进入内容空间</a></footer>
+  <script>
+    const menuButton=document.getElementById('menu-toggle');
+    const mainNav=document.getElementById('main-nav');
+    menuButton.addEventListener('click',()=>{const open=mainNav.classList.toggle('open');menuButton.setAttribute('aria-expanded',String(open));});
+    mainNav.querySelectorAll('a').forEach(link=>link.addEventListener('click',()=>{mainNav.classList.remove('open');menuButton.setAttribute('aria-expanded','false');}));
+  </script>
 </body>
 </html>
